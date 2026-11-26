@@ -1,0 +1,346 @@
+/* ═══════════════════════════════════════════════════════
+   PALETTE  — sky-blue / pearl-white / soft-pink Y2K
+   ═══════════════════════════════════════════════════════
+   --c-sky     : #aad4f5   (light sky blue)
+   --c-blue    : #6fb3e0   (mid pastel blue)
+   --c-pink    : #f7b8d0   (soft pink accent)
+   --c-pink2   : #f093b0   (deeper pink)
+   --c-pearl   : #fdf6ff   (pearl white)
+   --c-shadow  : #c9a0dc   (lavender shadow for 3-D text)
+   ═══════════════════════════════════════════════════════ */
+
+:root {
+  --c-sky:    #aad4f5;
+  --c-blue:   #6fb3e0;
+  --c-pink:   #f7b8d0;
+  --c-pink2:  #f093b0;
+  --c-pearl:  #fdf6ff;
+  --c-shadow: #c9a0dc;
+  --c-dark:   #3a2a4a;
+  --pixel-font: 'Press Start 2P', monospace;
+  --retro-font: 'Boogaloo', cursive;
+}
+
+/* ── Reset ────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: #0d0820;   /* deep fallback */
+}
+
+/* ═══════════════════════════════════════════════════════
+   SPLASH SCREEN
+   ═══════════════════════════════════════════════════════ */
+#splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+
+  /* transition out */
+  opacity: 1;
+  filter: blur(0px);
+  transform: scale(1);
+  transition:
+    opacity   1s   cubic-bezier(0.22, 1, 0.36, 1),
+    filter    1s   cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1s   cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s  linear 1s;
+}
+
+#splash.is-leaving {
+  opacity: 0;
+  filter: blur(10px);
+  transform: scale(1.045);
+  visibility: hidden;
+}
+
+/* ── Background video ─────────────────────────────────── */
+#splash-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+}
+
+/* ── Soft overlay ─────────────────────────────────────── */
+.splash-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  /* very light frosted tint — keeps video visible, lifts contrast */
+  background: linear-gradient(
+    160deg,
+    rgba(13, 8, 32, 0.28) 0%,
+    rgba(100, 180, 240, 0.12) 50%,
+    rgba(13, 8, 32, 0.32) 100%
+  );
+}
+
+/* Nota: los corazones + texto "UNLIMITED" de la esquina superior
+   izquierda y el ícono de la batería de la esquina superior derecha
+   se eliminaron — la pantalla de inicio es solo el bloque central
+   (HELLO AND / WELCOME / destellos / START). @keyframes heartbeat
+   se mantiene porque .btn-heart (START) lo usa. */
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  40%       { transform: scale(1.25); }
+  55%       { transform: scale(1); }
+  70%       { transform: scale(1.15); }
+}
+
+/* ── Center container ─────────────────────────────────── */
+.splash-center {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  padding: 0 16px;
+}
+
+/* ── HELLO AND ────────────────────────────────────────── */
+.hello-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.hello-text {
+  font-family: var(--pixel-font);
+  font-size: clamp(10px, 1.6vw, 16px);
+  color: var(--c-pearl);
+  letter-spacing: 4px;
+  text-shadow:
+    1px 1px 0 var(--c-blue),
+    0 0 12px rgba(170, 212, 245, 0.6);
+}
+
+.sparkle {
+  font-size: clamp(14px, 2vw, 22px);
+  color: var(--c-sky);
+  display: inline-block;
+  animation: sparkle-spin 3s linear infinite;
+  text-shadow: 0 0 8px var(--c-sky), 0 0 16px var(--c-blue);
+}
+.sparkle--l { animation-direction: reverse; }
+
+@keyframes sparkle-spin {
+  0%   { transform: rotate(0deg)   scale(1); }
+  25%  { transform: rotate(90deg)  scale(1.2); }
+  50%  { transform: rotate(180deg) scale(1); }
+  75%  { transform: rotate(270deg) scale(1.2); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+/* ── WELCOME retro-3D ─────────────────────────────────── */
+.welcome-row {
+  line-height: 1;
+}
+
+.welcome-text {
+  font-family: var(--retro-font);
+  font-size: clamp(52px, 11vw, 110px);
+  font-weight: 400;
+  letter-spacing: 6px;
+  color: var(--c-pearl);
+  /* layered 3-D shadow stack */
+  text-shadow:
+    2px 2px 0   var(--c-pink),
+    4px 4px 0   var(--c-blue),
+    6px 6px 0   var(--c-shadow),
+    8px 8px 0   rgba(60, 40, 80, 0.4),
+    0 0 30px    rgba(170, 212, 245, 0.35);
+}
+
+/* Heart inside the O */
+.heart-o {
+  position: relative;
+  display: inline-block;
+  /* make the heart sit exactly on top of the letter */
+}
+.heart-o::after {
+  content: '♡';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 0.32em;
+  color: var(--c-pink2);
+  text-shadow:
+    0 0 6px var(--c-pink),
+    1px 1px 0 rgba(60,40,80,0.5);
+  pointer-events: none;
+  animation: heartbeat 2s ease-in-out infinite;
+}
+
+/* ── 4-point stars ────────────────────────────────────── */
+.stars-row {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+.star4 {
+  font-size: clamp(18px, 3vw, 28px);
+  color: var(--c-pink);
+  display: inline-block;
+  animation: star-twinkle 2.4s ease-in-out infinite;
+  text-shadow: 0 0 8px var(--c-pink), 0 0 20px var(--c-pink2);
+}
+.star4--mid {
+  color: var(--c-sky);
+  font-size: clamp(22px, 4vw, 34px);
+  animation-delay: 0.6s;
+  text-shadow: 0 0 10px var(--c-sky), 0 0 22px var(--c-blue);
+}
+.star4:last-child { animation-delay: 1.2s; }
+
+@keyframes star-twinkle {
+  0%, 100% { opacity: 1;    transform: scale(1)    rotate(0deg); }
+  30%       { opacity: 0.4; transform: scale(0.75) rotate(45deg); }
+  60%       { opacity: 1;   transform: scale(1.15) rotate(0deg); }
+}
+
+/* ── START button ─────────────────────────────────────── */
+.btn-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.btn-heart {
+  font-size: 20px;
+  color: var(--c-pink2);
+  text-shadow: 1px 1px 0 var(--c-dark);
+  animation: heartbeat 1.8s ease-in-out infinite;
+}
+.btn-heart:last-child { animation-delay: 0.4s; }
+
+.start-btn {
+  font-family: var(--pixel-font);
+  font-size: clamp(12px, 1.8vw, 16px);
+  letter-spacing: 4px;
+  color: var(--c-pearl);
+  background: transparent;
+  cursor: pointer;
+  padding: 14px 32px;
+  position: relative;
+  border: none;
+  outline: none;
+
+  /* pixel-art border via box-shadow layering */
+  box-shadow:
+    /* outer pixel border */
+    0   -4px 0   var(--c-blue),
+    0    4px 0   var(--c-blue),
+   -4px  0   0   var(--c-blue),
+    4px  0   0   var(--c-blue),
+    /* inner glow */
+    inset 0 0 16px rgba(170, 212, 245, 0.18),
+    /* ambient glow */
+    0 0 24px rgba(170, 212, 245, 0.25);
+
+  text-shadow:
+    1px 1px 0 var(--c-blue),
+    0 0 10px rgba(253, 246, 255, 0.6);
+
+  transition:
+    transform     0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow    0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    color         0.25s ease,
+    text-shadow   0.25s ease;
+
+  /* pixel corner cuts using clip-path */
+  clip-path: polygon(
+    4px 0%, calc(100% - 4px) 0%,
+    100% 4px, 100% calc(100% - 4px),
+    calc(100% - 4px) 100%, 4px 100%,
+    0% calc(100% - 4px), 0% 4px
+  );
+}
+
+/* Background layer of the button */
+.start-btn::before {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  background: linear-gradient(
+    135deg,
+    rgba(170, 212, 245, 0.14) 0%,
+    rgba(247, 184, 208, 0.10) 100%
+  );
+  clip-path: inherit;
+  transition: background 0.25s ease;
+  pointer-events: none;
+}
+
+.start-btn:hover {
+  color: var(--c-sky);
+  transform: translateY(-3px) scale(1.04);
+  box-shadow:
+    0   -4px 0   var(--c-pink),
+    0    4px 0   var(--c-pink),
+   -4px  0   0   var(--c-pink),
+    4px  0   0   var(--c-pink),
+    inset 0 0 20px rgba(247, 184, 208, 0.22),
+    0 0 36px rgba(240, 147, 176, 0.45);
+  text-shadow:
+    1px 1px 0 var(--c-pink2),
+    0 0 14px rgba(253, 246, 255, 0.9);
+}
+
+.start-btn:hover::before {
+  background: linear-gradient(
+    135deg,
+    rgba(247, 184, 208, 0.22) 0%,
+    rgba(170, 212, 245, 0.14) 100%
+  );
+}
+
+.start-btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* ═══════════════════════════════════════════════════════
+   APP COLLAGE (hidden by default)
+   ═══════════════════════════════════════════════════════ */
+#app-collage {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.97);
+  background: #0d0820;
+  transition:
+    opacity   1s   cubic-bezier(0.22, 1, 0.36, 1) 0.15s,
+    transform 1s   cubic-bezier(0.22, 1, 0.36, 1) 0.15s,
+    visibility 0s  linear;
+}
+
+#app-collage.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+}
+
+/* ═══════════════════════════════════════════════════════
+   RESPONSIVE TWEAKS
+   ═══════════════════════════════════════════════════════ */
+@media (max-width: 480px) {
+  .hello-text { font-size: 9px; letter-spacing: 2px; }
+  .start-btn  { padding: 12px 24px; font-size: 11px; }
+  .stars-row  { gap: 14px; }
+}

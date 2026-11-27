@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>✦ Portfolio ✦</title>
+
+  <!-- SEO / Metadatos -->
+  <meta name="description"
+        content="Portfolio influencer estilo Y2K japonés: perfil, portafolio, Aesthetic Room, Caza de Estrellitas, mapa oscuro y Tiendita" />
+  <meta name="keywords"
+        content="portfolio influencer, portfolio, Y2K, webcore, aesthetic room, caza de estrellitas, minijuegos, mapa, tiendita, catálogo retro, diseño japonés" />
+  <meta name="author" content="Influencer" />
+  <meta name="theme-color" content="#fff0f5" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Boogaloo&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet CSS (Vista mapa) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/app.css" />
+  <link rel="stylesheet" href="css/tienda.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       SPLASH SCREEN  (DO NOT TOUCH)
+  ═══════════════════════════════════════ -->
+  <div id="splash">
+
+    <video id="splash-bg" autoplay muted loop playsinline>
+      <source src="Fondos/fondoInicio.mp4" type="video/mp4" />
+    </video>
+
+    <div class="splash-overlay"></div>
+
+
+    <div class="splash-center">
+      <div class="hello-row">
+        <span class="sparkle sparkle--l">✦</span>
+        <span class="hello-text">HELLO AND</span>
+        <span class="sparkle sparkle--r">✦</span>
+      </div>
+      <div class="welcome-row">
+        <h1 class="welcome-text">WELC<span class="heart-o">O</span>ME</h1>
+      </div>
+      <div class="stars-row">
+        <span class="star4">✦</span>
+        <span class="star4 star4--mid">✦</span>
+        <span class="star4">✦</span>
+      </div>
+      <div class="btn-wrap">
+        <span class="btn-heart">♡</span>
+        <button id="start-btn" class="start-btn" aria-label="Entrar al portfolio">START</button>
+        <span class="btn-heart">♡</span>
+      </div>
+    </div>
+
+  </div><!-- /splash -->
+
+  <!-- ═══════════════════════════════════════════════════════════
+       MAIN APP  — visible after START
+  ═══════════════════════════════════════════════════════════ -->
+  <main id="app-collage">
+
+    <section class="jp-browser-window" id="jp-browser-window">
+
+      <!-- 1. Chrome bar -->
+      <header class="jp-chrome">
+        <div class="jp-chrome-left">
+          <span class="jp-signal">···</span>
+          <span class="jp-chrome-star">★</span>
+        </div>
+        <div class="jp-url-bar">
+          <span class="jp-url-text">(♡´˘`♡) https://influencer-world.jp</span>
+        </div>
+        <div class="jp-chrome-right">
+          <span class="jp-chrome-btn">Page ▼</span>
+          <span class="jp-chrome-btn">Tools ▼</span>
+          <span class="jp-chrome-kaomoji">(´｡• ᵕ •`) ♡</span>
+        </div>
+      </header>
+
+      <!-- 2. Double banners -->
+      <section class="jp-banners">
+        <div class="jp-banner jp-banner-left">
+          <video class="jp-banner-vid" autoplay loop muted playsinline>
+            <source src="imagenes random/v1.mp4" type="video/mp4"/>
+          </video>
+          <div class="jp-banner-imgstrip jp-banner-imgstrip-left">
+            <img src="imagenes random/img1.jpg" alt=""/>
+            <img src="imagenes random/img2.jpg" alt=""/>
+            <img src="imagenes random/img3.jpg" alt=""/>
+          </div>
+          <div class="jp-banner-overlay">
+            <span class="jp-banner-text">✦ 夢の世界へ ✦</span>
+            <span class="jp-banner-sub">WELCOME TO MY WORLD ♡</span>
+          </div>
+        </div>
+        <div class="jp-banner jp-banner-right">
+          <div class="jp-banner-imgstrip">
+            <img src="imagenes random/img4.jpg" alt=""/>
+            <img src="imagenes random/img5.jpg" alt=""/>
+            <img src="imagenes random/img3.jpg" alt=""/>
+          </div>
+          <!-- MINIJUEGO 2: botón que abre Caza de Estrellitas -->
+          <button id="star-banner-btn" class="jp-banner-overlay jp-banner-overlay-r jp-banner-playbtn" aria-label="Jugar Caza de Estrellitas">
+            <span class="jp-banner-text">♡ aesthetic life ♡</span>
+            <span class="jp-banner-sub">ときめき diary ✦</span>
+            <span class="jp-banner-play-hint">Play</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. Three-column body -->
+      <section class="jp-body">
+
+        <!-- LEFT column -->
+        <section class="jp-col-left">
+
+          <!-- Navigation box -->
+          <section class="jp-box">
+            <div class="jp-box-title">ナビ Navigation</div>
+            <div class="jp-box-body">
+              <button class="jp-nav-btn active" data-view="perfil" data-bg="Fondos/fondo1.jpg">
+                &gt; Perfil / Inicio
+              </button>
+              <button class="jp-nav-btn" data-view="portfolio" data-bg="Fondos/fondo2.jpg">
+                &gt; ポートフォリオ
+              </button>
+              <button class="jp-nav-btn" data-view="mapa" data-bg="Fondos/fondo4.jpg">
+                &gt; Mapa
+              </button>
+              <button class="jp-nav-btn" data-view="tienda" data-bg="Fondos/fondo4.jpg">
+                &gt; Tiendita
+              </button>
+              <button class="jp-nav-btn" data-collab="true">
+                &gt; Colaborar
+              </button>
+            </div>
+          </section>
+
+          <!-- Socials box -->
+          <section class="jp-box jp-box-sky">
+            <div class="jp-box-title">ソーシャル Socials</div>
+            <div class="jp-box-body">
+              <div id="socials-list">
+                <a class="jp-social-link" href="#" data-red="ig">✦ Instagram</a>
+                <a class="jp-social-link" href="#" data-red="tt">✦ TikTok</a>
+              </div>
+            </div>
+          </section>
+
+          <!-- Stickers block — MINIJUEGO 1: Aesthetic Room -->
+          <section class="jp-box jp-box-stickers jp-stickers-grow">
+            <div class="jp-box-title">✦ aesthetic room ✦</div>
+            <div class="jp-box-body ar-box-body">
+
+              <!-- Lienzo de collage -->
+              <div id="ar-canvas" class="ar-canvas"></div>
+
+              <!-- Bandeja de stickers desplazable -->
+              <div id="ar-tray" class="ar-tray"></div>
+
+              <!-- Botón limpiar -->
+              <button id="ar-clear" class="ar-clear-btn">Limpiar</button>
+
+            </div>
+          </section>
+
+        </section><!-- /left col -->
+
+        <!-- CENTER column -->
+        <section class="jp-col-center">
+
+          <!-- View: Perfil -->
+          <section class="jp-view active" id="jp-view-perfil">
+            <div class="jp-section-head">自己紹介 About Me ✦</div>
+            <div class="jp-perfil-layout">
+              <div class="jp-polaroid jp-photo-frame">
+                <div class="perfil-foto-wrap" id="perfil-foto-wrap">
+                  <div class="perfil-photo-placeholder">FOTO<br><small>tu foto aquí</small></div>
+                </div>
+              </div>
+              <div class="jp-perfil-info">
+                <h2 class="perfil-name">✦ Your Name ✦</h2>
+                <p class="perfil-handle">@yourhandle</p>
+                <p class="perfil-bio">Hola! Soy creadora de contenido.<br>Amante del aesthetic, la moda y los momentos bonitos.</p>
+                <div class="kawaii-widgets" id="kawaii-widgets">
+                  <span class="kw-badge">✦ Lifestyle</span>
+                  <span class="kw-badge">✦ Photography</span>
+                  <span class="kw-badge">✦ Fashion</span>
+                  <span class="kw-badge">✦ Beauty</span>
+                </div>
+                <div class="perfil-stats" id="perfil-stats">
+                  <a class="stat-box" id="stat-posts-link" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"><span class="stat-n">128</span><span class="stat-l">posts</span></a>
+                  <a class="stat-box" id="stat-seguidores-link" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"><span class="stat-n">42K</span><span class="stat-l">seguidores</span></a>
+                  <a class="stat-box" id="stat-siguiendo-link" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"><span class="stat-n">891</span><span class="stat-l">siguiendo</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="jp-section-head" style="margin-top:12px">Show All Designs ♡</div>
+            <div class="jp-img-strip">
+              <div class="jp-polaroid jp-strip-item"><img src="imagenes random/img1.jpg" alt="Foto img1 del perfil"/></div>
+              <div class="jp-polaroid jp-strip-item"><img src="imagenes random/img2.jpg" alt="Foto img2 del perfil"/></div>
+              <div class="jp-polaroid jp-strip-item"><img src="imagenes random/img3.jpg" alt="Foto img3 del perfil"/></div>
+              <div class="jp-polaroid jp-strip-item"><img src="imagenes random/img4.jpg" alt="Foto img4 del perfil"/></div>
+              <div class="jp-polaroid jp-strip-item"><img src="imagenes random/img5.jpg" alt="Foto img5 del perfil"/></div>
+              <div class="jp-polaroid jp-strip-item"><img src="imagenes random/img6.jpg" alt="Foto img6 del perfil"/></div>
+            </div>
+          </section>
+
+          <!-- View: Portfolio -->
+          <section class="jp-view" id="jp-view-portfolio">
+            <div class="jp-section-head">ポートフォリオ Portfolio + ✦</div>
+            <div class="port-filters" role="tablist" style="margin-bottom:10px; display:flex; gap:6px; flex-wrap:wrap">
+              <button class="pf-btn active" data-filter="all">Todos</button>
+              <button class="pf-btn" data-filter="video">Videos</button>
+              <button class="pf-btn" data-filter="foto">Fotografías</button>
+              <button class="pf-btn" data-filter="ilus">Ilustraciones</button>
+            </div>
+            <div class="port-grid" id="port-grid">
+              <div class="port-card" data-cat="video" data-title="Vlog Paris" data-desc="Un día en las calles de París." data-img="imagenes random/img1.jpg" data-tipo="imagen" data-media="imagenes random/img1.jpg" data-plataforma="local">
+                <div class="pc-thumb"><img src="imagenes random/img1.jpg" alt="Vlog Paris" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.hidden=true;const f=this.nextElementSibling;if(f)f.hidden=false;"/><div class="pc-fallback" hidden><span>Archivo local</span><strong>Vlog Paris</strong></div><span class="pc-tag">Video</span></div>
+                <p class="pc-name">Vlog Paris</p>
+              </div>
+              <div class="port-card" data-cat="foto" data-title="Golden Hour" data-desc="Sesión fotográfica al atardecer." data-img="imagenes random/img2.jpg" data-tipo="imagen" data-media="imagenes random/img2.jpg" data-plataforma="local">
+                <div class="pc-thumb"><img src="imagenes random/img2.jpg" alt="Golden Hour" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.hidden=true;const f=this.nextElementSibling;if(f)f.hidden=false;"/><div class="pc-fallback" hidden><span>Archivo local</span><strong>Golden Hour</strong></div><span class="pc-tag">Foto</span></div>
+                <p class="pc-name">Golden Hour</p>
+              </div>
+              <div class="port-card" data-cat="ilus" data-title="Dreamy Girl" data-desc="Ilustración digital." data-img="imagenes random/img3.jpg" data-tipo="imagen" data-media="imagenes random/img3.jpg" data-plataforma="local">
+                <div class="pc-thumb"><img src="imagenes random/img3.jpg" alt="Dreamy Girl" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.hidden=true;const f=this.nextElementSibling;if(f)f.hidden=false;"/><div class="pc-fallback" hidden><span>Archivo local</span><strong>Dreamy Girl</strong></div><span class="pc-tag">Ilus</span></div>
+                <p class="pc-name">Dreamy Girl</p>
+              </div>
+              <div class="port-card" data-cat="foto" data-title="Café Mood" data-desc="Mañana lenta y luz suave." data-img="imagenes random/img4.jpg" data-tipo="imagen" data-media="imagenes random/img4.jpg" data-plataforma="local">
+                <div class="pc-thumb"><img src="imagenes random/img4.jpg" alt="Café Mood" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.hidden=true;const f=this.nextElementSibling;if(f)f.hidden=false;"/><div class="pc-fallback" hidden><span>Archivo local</span><strong>Café Mood</strong></div><span class="pc-tag">Foto</span></div>
+                <p class="pc-name">Café Mood</p>
+              </div>
+              <div class="port-card" data-cat="video" data-title="GRWM Noche" data-desc="Get Ready With Me." data-img="imagenes random/img5.jpg" data-tipo="imagen" data-media="imagenes random/img5.jpg" data-plataforma="local">
+                <div class="pc-thumb"><img src="imagenes random/img5.jpg" alt="GRWM Noche" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.hidden=true;const f=this.nextElementSibling;if(f)f.hidden=false;"/><div class="pc-fallback" hidden><span>Archivo local</span><strong>GRWM Noche</strong></div><span class="pc-tag">Video</span></div>
+                <p class="pc-name">GRWM Noche</p>
+              </div>
+              <div class="port-card" data-cat="ilus" data-title="Sticker Pack" data-desc="Set de stickers." data-img="imagenes random/img6.jpg" data-tipo="imagen" data-media="imagenes random/img6.jpg" data-plataforma="local">
+                <div class="pc-thumb"><img src="imagenes random/img6.jpg" alt="Sticker Pack" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.hidden=true;const f=this.nextElementSibling;if(f)f.hidden=false;"/><div class="pc-fallback" hidden><span>Archivo local</span><strong>Sticker Pack</strong></div><span class="pc-tag">Ilus</span></div>
+                <p class="pc-name">Sticker Pack</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- View: Mapa -->
+          <section class="jp-view" id="jp-view-mapa">
+            <div class="jp-section-head">マップ Lugares Visitados ✦</div>
+            <div id="map"></div>
+          </section>
+
+          <!-- View: Tiendita / catálogo editorial -->
+          <section class="jp-view tienda-view" id="jp-view-tienda" aria-label="Tiendita y catálogo de productos">
+            <div class="tienda-poster">
+              <div class="tienda-topline">
+                <span>✦ POP CULTURE SHOP ✦</span>
+                <span id="tienda-date">EDICIÓN 2026</span>
+              </div>
+
+              <header class="tienda-masthead">
+                <div class="tienda-exclusive" aria-hidden="true">EXCLUSIVE!</div>
+                <div class="tienda-masthead-copy">
+                  <p class="tienda-issue">VOL. 01 &nbsp; / &nbsp; DREAMY FINDS</p>
+                  <h2>Tiendita</h2>
+                  <p>cositas bonitas para tu mundo aesthetic ♡</p>
+                </div>
+                <div class="tienda-mastheart" aria-hidden="true">♡</div>
+              </header>
+
+              <div class="tienda-ticker" aria-hidden="true">
+                <span>✦ NEW DROP ✦ PASTEL PICKS ✦ MADE WITH LOVE ✦ LIMITED EDITION ✦ PASTEL PICKS ✦</span>
+              </div>
+
+              <div class="tienda-grid" id="tienda-grid" aria-live="polite">
+                <p class="tienda-loading">Cargando cositas bonitas...</p>
+              </div>
+
+              <footer class="tienda-footer">
+                <div class="tienda-promo">
+                  <strong>♡ SWEET LITTLE THINGS ♡</strong>
+                  <span>Tu próxima cosita favorita te está esperando</span>
+                </div>
+                <button class="tienda-cart-btn" id="btn-abrir-carrito" type="button">
+                  ✦ Mi Carrito <span id="tienda-cart-count">0</span>
+                </button>
+              </footer>
+            </div>
+            <p class="tienda-feedback" id="tienda-feedback" role="status"></p>
+          </section>
+
+        </section><!-- /center col -->
+
+        <!-- RIGHT column -->
+        <section class="jp-col-right">
+
+          <!-- Tablón de anuncios -->
+          <section class="jp-box anuncios-box">
+            <div class="jp-box-title">✦ Tablón de Anuncios ✦</div>
+            <div class="jp-box-body anuncios-body">
+              <div class="anuncios-lista" id="anuncios-lista" aria-live="polite">
+                <p class="anuncios-vacio">Cargando anuncios...</p>
+              </div>
+              <button class="cart-counter" id="cart-counter" type="button" aria-label="Abrir Mi Carrito">
+                ✦ Mi Carrito (<span id="cart-count">0</span>)
+              </button>
+            </div>
+          </section>
+
+          <!-- Profile photo box -->
+          <section class="jp-box jp-photo-box">
+            <div class="jp-box-title">✦ プロフィール</div>
+            <div class="jp-box-body" style="padding:0">
+              <div class="jp-right-photo-wrap">
+                <div class="jp-right-photo-frame" id="jp-right-photo">
+                  <div class="perfil-photo-placeholder" style="height:clamp(110px, 15vh, 160px)">FOTO</div>
+                </div>
+                <div class="jp-right-photo-name">
+                  <span class="jp-rp-name perfil-name-r">Your Name</span>
+                </div>
+              </div>
+              <div class="jp-follow-row">
+                <button class="jp-follow-btn">Follow ♡</button>
+                <button class="jp-follow-btn jp-msg-btn">Message</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Retro TV box -->
+          <section class="jp-box jp-tv-box">
+            <div class="jp-box-title">✦ TV Channel</div>
+            <div class="jp-box-body">
+              <div class="jp-tv-wrap">
+                <div class="jp-tv-antenna jp-tv-ant-l"></div>
+                <div class="jp-tv-antenna jp-tv-ant-r"></div>
+                <div class="jp-tv-body">
+                  <div class="tv-screen">
+                    <!-- AQUÍ VA TU ETIQUETA <video> -->
+                  </div>
+                  <div class="jp-tv-controls">
+                    <div class="jp-tv-knob"></div>
+                    <div class="jp-tv-knob jp-tv-knob-sm"></div>
+                  </div>
+                </div>
+                <div class="jp-tv-legs">
+                  <div class="jp-tv-leg"></div>
+                  <div class="jp-tv-leg"></div>
+                </div>
+              </div>
+              <div class="jp-vid-frame-sm">
+                <div class="jp-vid-media" id="cute-tv-media">
+                  <video autoplay loop muted playsinline>
+                    <source src="imagenes random/gato television.mp4" type="video/mp4"/>
+                  </video>
+                </div>
+                <span class="jp-vid-label">✦ cute tv ✦</span>
+              </div>
+            </div>
+          </section>
+
+        </section><!-- /right col -->
+
+      </section><!-- /jp-body -->
+
+      <!-- 4. Footer bar -->
+      <footer class="jp-footer">
+        <span class="jp-footer-quote">✦ My fav quote... dreams come true ♡ ✦</span>
+        <span class="jp-footer-mid">ウェブサイト | 夢世界 | crd style ♡</span>
+        <span class="jp-footer-right">
+          <span class="jp-footer-dots">···</span>
+          <a href="admin.php" class="jp-admin-lock" title="Panel de Administración">Admin</a>
+          <span id="jp-clock"></span>
+        </span>
+      </footer>
+
+    </section><!-- /jp-browser-window -->
+
+    <!-- PROJECT MODAL -->
+    <section class="modal-overlay" id="port-modal" role="dialog" aria-modal="true" hidden>
+      <article class="win98 modal-win">
+        <div class="win98-bar">
+          <span class="win98-icon">✦</span>
+          <span class="win98-title" id="pm-title">proyecto</span>
+          <div class="win98-btns">
+            <span class="wb wb-cls" id="pm-close" role="button" tabindex="0">✕</span>
+          </div>
+        </div>
+        <div class="win98-body modal-body" id="pm-body">
+          <img id="pm-img" alt="Modal del proyecto" class="pm-img" referrerpolicy="no-referrer" onerror="this.onerror=null;this.hidden=true;const f=document.getElementById('pm-fallback');if(f)f.hidden=false;" hidden />
+          <div id="pm-fallback" class="pm-fallback" hidden><span></span><strong></strong></div>
+          <p id="pm-desc" class="pm-desc"></p>
+          <div id="pm-original-wrap" hidden><a id="pm-original" class="pm-original" target="_blank" rel="noopener noreferrer">Ir a la publicación</a></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- COLLAB MODAL -->
+    <section class="modal-overlay" id="collab-modal" role="dialog" aria-modal="true" hidden>
+      <article class="win98 modal-win modal-collab">
+        <div class="win98-bar">
+          <span class="win98-icon">✦</span>
+          <span class="win98-title">Colaborar</span>
+          <div class="win98-btns">
+            <span class="wb wb-cls" id="collab-close" role="button" tabindex="0">✕</span>
+          </div>
+        </div>
+        <div class="win98-body collab-body">
+          <h3 class="collab-heading">¡Hablemos!</h3>
+          <form class="collab-form" id="collab-form">
+            <label class="cf-label">Nombre<input class="cf-input" name="nombre" type="text" placeholder="Tu nombre..." maxlength="255" required/></label>
+            <label class="cf-label">Correo<input class="cf-input" name="correo" type="email" placeholder="tucorreo@email.com" maxlength="255" required/></label>
+            <label class="cf-label">Marca / Empresa<input class="cf-input" name="marca" type="text" placeholder="Nombre de tu marca..." maxlength="255"/></label>
+            <label class="cf-label">Mensaje<textarea class="cf-input cf-textarea" name="mensaje" placeholder="Cuéntame sobre tu proyecto" maxlength="2000" required></textarea></label>
+            <div id="collab-feedback" role="status" aria-live="polite"></div>
+            <button class="cf-submit" type="submit">Enviar</button>
+          </form>
+        </div>
+      </article>
+    </section>
+
+    <!-- CARRITO MODAL -->
+    <section class="modal-overlay" id="carrito-modal" role="dialog" aria-modal="true" aria-labelledby="carrito-modal-title" hidden>
+      <article class="win98 modal-win cart-win">
+        <div class="win98-bar">
+          <span class="win98-icon">✦</span>
+          <span class="win98-title" id="carrito-modal-title">Mi Carrito</span>
+          <div class="win98-btns">
+            <span class="wb wb-cls" id="carrito-close" role="button" tabindex="0" aria-label="Cerrar carrito">✕</span>
+          </div>
+        </div>
+        <div class="win98-body cart-body">
+          <div class="cart-layout" id="carrito-content">
+            <section class="cart-items-panel" aria-label="Productos del carrito">
+              <header class="cart-panel-title">
+                <span>✦ Tu selección</span>
+                <span id="carrito-count-title">(0)</span>
+              </header>
+              <ul class="carrito-list" id="carrito-list" aria-label="Items del carrito"></ul>
+              <div class="cart-totals">
+                <p>Subtotal <span id="carrito-subtotal">$0.00</span></p>
+                <p class="cart-total-line">Total <span id="carrito-total">$0.00</span></p>
+              </div>
+              <button class="cart-clear-btn" id="btn-vaciar-carrito" type="button" disabled>Vaciar carrito</button>
+            </section>
+
+            <form class="checkout-panel" id="checkout-form">
+              <h3>♡ Datos de compra</h3>
+              <label class="checkout-label" for="checkout-nombre">Nombre completo</label>
+              <input class="checkout-input" id="checkout-nombre" name="nombre" type="text" placeholder="Tu nombre completo..." maxlength="120" autocomplete="name" required/>
+              <label class="checkout-label" for="checkout-email">Correo electrónico</label>
+              <input class="checkout-input" id="checkout-email" name="email" type="email" placeholder="tucorreo@email.com" maxlength="255" autocomplete="email" required/>
+              <label class="checkout-label" for="checkout-direccion">Dirección de envío completa</label>
+              <textarea class="checkout-input checkout-textarea" id="checkout-direccion" name="direccion_envio" maxlength="1000" autocomplete="street-address" placeholder="Calle, número, colonia, ciudad, estado y código postal..." required></textarea>
+              <label class="checkout-label" for="checkout-especificaciones">Especificaciones / notas del pedido</label>
+              <textarea class="checkout-input checkout-textarea" id="checkout-especificaciones" name="especificaciones" maxlength="2000" placeholder="Talla, color, referencias de entrega..."></textarea>
+              <button class="checkout-submit" id="btn-confirmar-compra" type="submit" disabled>Confirmar pedido</button>
+              <p class="checkout-hint">Guardaremos tu pedido y enviaremos el recibo al correo indicado.</p>
+            </form>
+          </div>
+
+          <section class="ticket-view" id="ticket-view" aria-label="Ticket de compra" hidden>
+            <div class="ticket-heading">
+              <span>✦ THANK YOU ✦</span>
+              <h3>Ticket de Compra</h3>
+              <p>Tu pedido quedó registrado con éxito ♡</p>
+            </div>
+            <div class="ticket-folio" id="ticket-folio"></div>
+            <div class="ticket-customer">
+              <p><strong>Nombre:</strong> <span id="ticket-cliente"></span></p>
+              <p><strong>Correo:</strong> <span id="ticket-email"></span></p>
+              <p><strong>Dirección de envío:</strong> <span id="ticket-direccion"></span></p>
+              <p><strong>Especificaciones:</strong> <span id="ticket-especificaciones"></span></p>
+            </div>
+            <table class="ticket-table">
+              <thead><tr><th>PRODUCTO</th><th>CANT.</th><th>IMPORTE</th></tr></thead>
+              <tbody id="ticket-tbody"></tbody>
+              <tfoot>
+                <tr><td colspan="2">SUBTOTAL</td><td id="ticket-subtotal"></td></tr>
+                <tr><td colspan="2">TOTAL</td><td id="ticket-total"></td></tr>
+              </tfoot>
+            </table>
+            <p class="ticket-date" id="ticket-date"></p>
+            <p class="ticket-delivery" id="ticket-envio-estado" role="status" aria-live="polite"></p>
+            <div class="ticket-actions">
+              <button class="ticket-send ticket-email" id="btn-email" type="button">Reenviar recibo por correo</button>
+              <button class="ticket-print" id="btn-imprimir-ticket" type="button">Imprimir ticket</button>
+              <button class="ticket-continue" id="btn-seguir-comprando" type="button">♡ Seguir comprando</button>
+            </div>
+          </section>
+          <div class="cart-feedback" id="carrito-feedback" role="status" aria-live="polite"></div>
+        </div>
+      </article>
+    </section>
+
+  </main><!-- /app-collage -->
+
+  <!-- ══════════════════════════════════════════════════════
+       MINIJUEGO 2 — MODAL CAZA DE ESTRELLITAS
+  ══════════════════════════════════════════════════════ -->
+  <section class="modal-overlay" id="star-modal" role="dialog" aria-modal="true" hidden>
+    <article class="win98 star-win">
+      <div class="win98-bar">
+        <span class="win98-icon">✦</span>
+        <span class="win98-title">Caza de Estrellitas</span>
+        <div class="win98-btns">
+          <span class="wb wb-cls" id="star-modal-close" role="button" tabindex="0">✕</span>
+        </div>
+      </div>
+      <div class="win98-body star-win-body">
+
+        <!-- HUD -->
+        <div class="star-hud">
+          <span class="star-hud-item">✦ <span id="star-score">0</span> pts</span>
+          <span class="star-hud-item"><span id="star-timer">30</span>s</span>
+        </div>
+
+        <!-- Área de juego -->
+        <div id="star-game-area" class="star-game-area">
+
+          <!-- Overlay inicio / fin -->
+          <div id="star-overlay" class="star-overlay">
+            <p class="star-overlay-title">✦ Caza de Estrellitas ✦</p>
+            <p class="star-overlay-hint">Mueve el cursor con el mouse o ← →<br>
+              ✦+10 &nbsp; ★+20 &nbsp; ♡+15 &nbsp; <span style="color:#ff6699">−15</span></p>
+            <div id="star-final-row" class="star-final-row" style="display:none">
+              <p class="star-final-txt">Puntuación final: <strong id="star-final-score">0</strong></p>
+              <button class="star-btn" id="star-replay">Jugar de nuevo ♡</button>
+            </div>
+            <button class="star-btn" id="star-start">¡Empezar! ♡</button>
+          </div>
+
+          <!-- Jugador -->
+          <img id="star-player" class="star-player" src="" alt="jugador" draggable="false"/>
+
+        </div><!-- /star-game-area -->
+
+      </div>
+    </article>
+  </section>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/tienda.js"></script>
+</body>
+</html>
